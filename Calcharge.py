@@ -13,7 +13,7 @@ VOLT = 230.0
 AMP_MAX = 32.0
 AMP_MIN = 6.0
 EFF = 0.90
-RATE = 4.5  # baht/kWh
+RATE = 2.6369  # baht/kWh
 
 
 def calc(soc, tgt, hours=None, cap=CAPACITY_KWH, volt=VOLT, amax=AMP_MAX, eff=EFF, rate=RATE):
