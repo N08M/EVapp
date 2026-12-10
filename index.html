@@ -88,6 +88,35 @@ details .grid2{margin-top:12px}
 .rule strong{display:block;font-size:1.25rem;font-weight:700;margin-top:2px;font-variant-numeric:tabular-nums}
 .rule small{display:block;font-size:.72rem;color:var(--muted);margin-top:2px;line-height:1.4}
 .tips{margin:12px 0 0;padding-left:18px;font-size:.84rem;line-height:1.6}
+/* log + dashboard */
+input[type=datetime-local]{width:100%;min-width:0;height:46px;padding:0 10px;border-radius:12px;border:1px solid var(--card-b);background:var(--bg);color:var(--text);font:inherit;font-size:.85rem}
+.grid2>div{min-width:0}
+.span2{grid-column:1/-1}
+.btn{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--card-b);background:var(--bg);color:var(--text);font:inherit;font-size:.88rem;font-weight:500;cursor:pointer}
+.btn-main{width:100%;margin-top:14px;border:0;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#04281f;font-weight:600}
+input[type=email]{flex:1;min-width:0;height:46px;padding:0 12px;border-radius:12px;border:1px solid var(--card-b);background:var(--bg);color:var(--text);font:inherit;font-size:1rem}
+.auth{margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid var(--card-b);font-size:.84rem}
+.row{display:flex;gap:8px;align-items:center}
+.row span{flex:1;min-width:0;overflow-wrap:anywhere}
+[hidden]{display:none!important}
+.nav{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:6px;border-radius:16px;background:var(--card);border:1px solid var(--card-b)}
+.nav a{display:grid;place-items:center;min-height:40px;border-radius:12px;color:var(--muted);text-decoration:none;font-size:.9rem;font-weight:500}
+.nav a[aria-current=page]{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#04281f;font-weight:600}
+.msg{font-size:.82rem;margin:10px 0 0;color:var(--muted);min-height:1.2em}
+.msg.bad{color:var(--warn)}
+.tabs{display:flex;gap:6px}
+.tabs .btn{flex:1;padding:0 6px}
+.tabs .btn[aria-pressed=true]{background:var(--accent-soft);border-color:var(--accent)}
+.bars{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:8px}
+.bar{display:grid;grid-template-rows:16px 90px 16px;gap:4px;text-align:center;font-size:.68rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.bar div{display:flex;align-items:flex-end;justify-content:center;border-bottom:1px solid var(--card-b)}
+.bar i{display:block;width:100%;max-width:28px;border-radius:6px 6px 0 0;background:linear-gradient(180deg,var(--accent),var(--accent2))}
+.sub-h{font-size:.82rem;font-weight:500;margin:16px 0 0}
+.log{list-style:none;margin:8px 0 0;padding:0;max-height:320px;overflow:auto}
+.log li{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--card-b);font-size:.84rem}
+.log li div{flex:1;min-width:0}
+.log small{display:block;color:var(--muted);font-size:.74rem}
+.log .btn{font-size:.76rem;padding:0 10px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -99,7 +128,12 @@ details .grid2{margin-top:12px}
     <button id="theme" type="button" aria-label="สลับโหมดมืด/สว่าง"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
   </header>
 
-  <section class="card hero" aria-live="polite">
+  <nav class="nav" aria-label="เลือกหน้า">
+    <a href="#charge" data-nav="charge" aria-current="page">ชาร์จ</a>
+    <a href="#dashboard" data-nav="dashboard">Dashboard</a>
+  </nav>
+
+  <section class="card hero" aria-live="polite" data-page="charge">
     <p class="eyebrow">ใช้เวลาชาร์จ</p>
     <div class="hero-t" id="tFull">-</div>
     <div class="hero-s">เสร็จประมาณ <b id="done">-</b></div>
@@ -112,7 +146,7 @@ details .grid2{margin-top:12px}
     <div class="warn" id="warn" role="status"></div>
   </section>
 
-  <section class="card" aria-label="ระดับแบตเตอรี่">
+  <section class="card" aria-label="ระดับแบตเตอรี่" data-page="charge">
     <p class="eyebrow">ตั้งค่าการชาร์จ</p>
     <div class="field">
       <div class="field-h"><label for="soc">แบตเหลือ</label><output id="socV" for="soc">20%</output></div>
@@ -128,7 +162,7 @@ details .grid2{margin-top:12px}
     </div>
   </section>
 
-  <section class="card">
+  <section class="card" data-page="charge">
     <details>
       <summary>ตั้งค่ารถและเครื่องชาร์จ<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></summary>
       <div class="grid2">
@@ -139,7 +173,60 @@ details .grid2{margin-top:12px}
       </div>
     </details>
   </section>
-  <section class="card" aria-label="AI Insight และคำแนะนำ">
+  <section class="card" aria-label="บันทึกการชาร์จ" data-page="charge">
+    <p class="eyebrow">บันทึกการชาร์จ</p>
+    <div class="auth" id="auth" hidden>
+      <form id="loginForm" novalidate>
+        <div class="row">
+          <input type="email" id="email" placeholder="อีเมลของคุณ" aria-label="อีเมล" autocomplete="email">
+          <button class="btn" type="submit">ส่งลิงก์ล็อกอิน</button>
+        </div>
+        <p class="note" style="margin-top:8px">ล็อกอินเพื่อเก็บข้อมูลบน cloud และดูได้ทุกเครื่อง</p>
+      </form>
+      <div class="row" id="userRow" hidden>
+        <span>☁️ <b id="userEmail"></b></span>
+        <button class="btn" type="button" id="logout">ออกจากระบบ</button>
+      </div>
+      <button class="btn" type="button" id="migrate" style="margin-top:10px;width:100%" hidden></button>
+      <p class="msg" id="authMsg" role="status"></p>
+    </div>
+    <form id="logForm" novalidate>
+      <div class="grid2">
+        <div class="span2"><label for="lStart">เริ่มชาร์จ</label><input type="datetime-local" id="lStart"></div>
+        <div class="span2"><label for="lEnd">ชาร์จเสร็จ</label><input type="datetime-local" id="lEnd"></div>
+        <div><label for="lFrom">แบตก่อนชาร์จ (%)</label><input type="number" id="lFrom" min="0" max="100" inputmode="numeric"></div>
+        <div><label for="lTo">แบตหลังชาร์จ (%)</label><input type="number" id="lTo" min="0" max="100" inputmode="numeric"></div>
+      </div>
+      <button class="btn btn-main" type="submit">บันทึก</button>
+      <p class="msg" id="lMsg" role="status"></p>
+    </form>
+  </section>
+
+  <section class="card" aria-label="Dashboard สรุปการชาร์จ" data-page="dashboard" hidden>
+    <p class="eyebrow">Dashboard การชาร์จ</p>
+    <div class="tabs" role="group" aria-label="ช่วงเวลา">
+      <button class="btn" type="button" data-days="7" aria-pressed="false">7 วัน</button>
+      <button class="btn" type="button" data-days="30" aria-pressed="true">30 วัน</button>
+      <button class="btn" type="button" data-days="0" aria-pressed="false">ทั้งหมด</button>
+    </div>
+    <div class="chips">
+      <div class="chip"><span>จำนวนครั้ง</span><strong id="dCount">-</strong></div>
+      <div class="chip"><span>เวลาชาร์จรวม</span><strong id="dTime">-</strong></div>
+      <div class="chip"><span>ไฟที่ใช้ (ประมาณ)</span><strong id="dKwh">-</strong></div>
+      <div class="chip"><span>ค่าไฟ (ประมาณ)</span><strong id="dCost">-</strong></div>
+      <div class="chip"><span>ชาร์จถึง 100% ใน 7 วัน</span><strong id="dFull">-</strong></div>
+      <div class="chip"><span>เริ่มชาร์จตอนต่ำกว่า 20%</span><strong id="dLow">-</strong></div>
+    </div>
+    <p class="sub-h">ไฟที่ใช้รายวัน (kWh) · 7 วันล่าสุด</p>
+    <div class="bars" id="dBars"></div>
+    <p class="sub-h">ประวัติการชาร์จ</p>
+    <ul class="log" id="dList"></ul>
+    <button class="btn" type="button" id="csv" style="margin-top:12px">ดาวน์โหลด CSV</button>
+    <p class="msg" id="csvMsg" role="status"></p>
+    <p class="note" id="storeNote"></p>
+  </section>
+
+  <section class="card" aria-label="AI Insight และคำแนะนำ" data-page="charge">
     <details>
     <summary><span class="ai-h"><span class="eyebrow" style="margin:0">AI Insight</span><span class="ai-badge">BYD ATTO 3 2024</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></summary>
     <p class="ai-sub" style="margin-top:8px">วิเคราะห์จากระดับแบตและเป้าหมายที่ตั้งไว้ด้านบน</p>
@@ -163,6 +250,7 @@ details .grid2{margin-top:12px}
   </section>
 </main>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const fmtT=h=>{const m=Math.round(h*60);return Math.floor(m/60)+" ชม. "+String(m%60).padStart(2,"0")+" น."};
@@ -219,7 +307,204 @@ $("theme").addEventListener("click",()=>{
   const dark=el.dataset.theme?el.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;
   el.dataset.theme=dark?"light":"dark";
 });
+/* ---- charge log + dashboard ---- */
+const KEY="evChargeLog";
+const pad=n=>String(n).padStart(2,"0");
+const toLocal=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+const dayStart=(back=0)=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-back);return d};
+const hoursOf=x=>(x.end-x.start)/3600e3;
+const sum=(a,f)=>a.reduce((t,x)=>t+f(x),0);
+const isEntry=x=>x&&["start","end","from","to","kwh","cost"].every(k=>Number.isFinite(x[k]));
+function loadLog(){
+  try{const a=JSON.parse(localStorage.getItem(KEY));return Array.isArray(a)?a.filter(isEntry):[]}catch(e){return[]}
+}
+function saveLog(a){
+  try{localStorage.setItem(KEY,JSON.stringify(a));return true}catch(e){return false}
+}
+let log=loadLog(),range=30,user=null;
+
+// publishable key ใส่ในหน้าเว็บได้ ข้อมูลถูกกันด้วย row level security
+const SUPA_URL="https://jbrkxxetzkvmlkrelpyx.supabase.co";
+const SUPA_KEY="sb_publishable_gMIWK-bEQGmG4Mr4LW8BLA_JgoLmQJM";
+const sb=window.supabase?window.supabase.createClient(SUPA_URL,SUPA_KEY):null;
+const fromRow=r=>({id:r.id,start:Date.parse(r.start_at),end:Date.parse(r.end_at),from:+r.soc_from,to:+r.soc_to,kwh:+r.kwh,cost:+r.cost});
+const toRow=x=>({start_at:new Date(x.start).toISOString(),end_at:new Date(x.end).toISOString(),soc_from:Math.round(x.from),soc_to:Math.round(x.to),kwh:x.kwh,cost:x.cost});
+const newestFirst=a=>a.sort((x,y)=>y.start-x.start);
+
+function authSay(m,bad){$("authMsg").textContent=m;$("authMsg").classList.toggle("bad",!!bad)}
+
+// คืนค่า true เมื่อบันทึกสำเร็จ ล็อกอินอยู่ = cloud, ไม่ได้ล็อกอิน = ในเครื่อง
+async function storeAdd(entry){
+  if(user){
+    const{data,error}=await sb.from("charge_log").insert(toRow(entry)).select().single();
+    if(error)return false;
+    log=newestFirst([...log,fromRow(data)]);return true;
+  }
+  const next=newestFirst([...log,entry]);
+  if(!saveLog(next))return false;
+  log=next;return true;
+}
+async function storeDelete(entry){
+  const next=log.filter(x=>x!==entry);
+  if(user){
+    const{error}=await sb.from("charge_log").delete().eq("id",entry.id);
+    if(error)return false;
+  }else if(!saveLog(next))return false;
+  log=next;return true;
+}
+
+let loadSeq=0;
+async function refresh(){
+  const seq=++loadSeq;
+  if(!user){log=loadLog();showAuth();dashboard();return}
+  log=[];showAuth();dashboard();
+  const{data,error}=await sb.from("charge_log").select("*").order("start_at",{ascending:false});
+  if(seq!==loadSeq)return;
+  if(error)return authSay("โหลดข้อมูลจาก cloud ไม่ได้: "+error.message,true);
+  log=data.map(fromRow);showAuth();dashboard();
+}
+
+function showAuth(){
+  $("auth").hidden=!sb;
+  $("loginForm").hidden=!!user;
+  $("userRow").hidden=!user;
+  $("userEmail").textContent=user?user.email:"";
+  const n=user?loadLog().length:0;
+  $("migrate").hidden=!n;
+  $("migrate").textContent=`ย้ายข้อมูลในเครื่อง ${n} รายการขึ้น cloud`;
+  $("storeNote").textContent=user?"ข้อมูลเก็บบน cloud (Supabase) ดูได้ทุกเครื่องที่ล็อกอินอีเมลเดียวกัน":"ข้อมูลเก็บในเบราว์เซอร์ของเครื่องนี้เท่านั้น และจะหายถ้าล้างข้อมูลเบราว์เซอร์";
+}
+
+async function login(e){
+  e.preventDefault();
+  const email=$("email").value.trim();
+  if(!/^\S+@\S+\.\S+$/.test(email))return authSay("กรุณาใส่อีเมลให้ถูกต้อง",true);
+  authSay("กำลังส่ง...");
+  const{error}=await sb.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+location.pathname}});
+  authSay(error?"ส่งไม่ได้: "+error.message:"ส่งแล้ว เปิดอีเมลแล้วกดลิงก์บนเครื่องนี้",!!error);
+}
+
+async function migrate(){
+  const local=loadLog();
+  const fresh=local.filter(x=>!log.some(c=>x.start<c.end&&x.end>c.start));
+  $("migrate").disabled=true;
+  const{error}=fresh.length?await sb.from("charge_log").insert(fresh.map(toRow)):{error:null};
+  $("migrate").disabled=false;
+  if(error)return authSay("ย้ายไม่สำเร็จ: "+error.message,true);
+  try{localStorage.removeItem(KEY)}catch(e){}
+  const skipped=local.length-fresh.length;
+  authSay(`ย้ายแล้ว ${fresh.length} รายการ`+(skipped?` (ข้าม ${skipped} รายการที่เวลาซ้ำกับบน cloud)`:""));
+  refresh();
+}
+
+function say(m,bad){$("lMsg").textContent=m;$("lMsg").classList.toggle("bad",!!bad)}
+
+async function addEntry(e){
+  e.preventDefault();
+  const start=new Date($("lStart").value).getTime(),end=new Date($("lEnd").value).getTime();
+  const from=$("lFrom").value===""?NaN:+$("lFrom").value,to=$("lTo").value===""?NaN:+$("lTo").value;
+  const cap=+$("cap").value,eff=+$("eff").value,rate=+$("rate").value;
+  if(!(end>start))return say("เวลาชาร์จเสร็จต้องอยู่หลังเวลาเริ่ม",true);
+  if(end-start>72*3600e3)return say("ระยะเวลาชาร์จเกิน 72 ชม. ตรวจสอบวันที่อีกครั้ง",true);
+  if(!(from>=0&&to<=100&&to>from))return say("ใส่ % แบต 0–100 โดยหลังชาร์จต้องมากกว่าก่อนชาร์จ",true);
+  if(!(cap>0&&eff>=1&&eff<=100&&rate>=0))return say("ตรวจสอบค่าในส่วนตั้งค่ารถและเครื่องชาร์จ",true);
+  if(log.some(x=>start<x.end&&end>x.start))return say("ช่วงเวลานี้ซ้อนกับรายการที่บันทึกไว้แล้ว",true);
+  const kwh=(to-from)/100*cap/(eff/100);
+  const btn=$("logForm").querySelector("[type=submit]");
+  btn.disabled=true;
+  const ok=await storeAdd({start,end,from,to,kwh,cost:kwh*rate});
+  btn.disabled=false;
+  if(!ok)return say(user?"บันทึกขึ้น cloud ไม่ได้ ตรวจสอบอินเทอร์เน็ตแล้วลองใหม่":"บันทึกไม่ได้ เบราว์เซอร์ปิดการเก็บข้อมูลอยู่",true);
+  say("บันทึกแล้ว");dashboard();
+}
+
+function dashboard(){
+  const since=range?dayStart(range-1).getTime():0;
+  const sel=log.filter(x=>x.start>=since);
+  $("dCount").textContent=sel.length+" ครั้ง";
+  $("dTime").textContent=fmtT(sum(sel,hoursOf));
+  $("dKwh").textContent=sum(sel,x=>x.kwh).toFixed(1)+" kWh";
+  $("dCost").textContent=Math.round(sum(sel,x=>x.cost)).toLocaleString("th-TH")+" ฿";
+  $("dFull").textContent=log.filter(x=>x.to>=100&&x.start>=dayStart(6).getTime()).length+" ครั้ง";
+  $("dLow").textContent=sel.filter(x=>x.from<20).length+" ครั้ง";
+
+  const days=[6,5,4,3,2,1,0].map(i=>{
+    const d=dayStart(i);
+    return{d,kwh:sum(log.filter(x=>new Date(x.start).toDateString()===d.toDateString()),x=>x.kwh)};
+  });
+  const max=Math.max(...days.map(x=>x.kwh),1);
+  $("dBars").innerHTML=days.map(x=>`<div class="bar"><span>${x.kwh?x.kwh.toFixed(0):""}</span><div><i style="height:${x.kwh/max*100}%"></i></div><span>${x.d.toLocaleDateString("th-TH",{weekday:"short"})}</span></div>`).join("");
+
+  const f=t=>new Date(t).toLocaleString("th-TH",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
+  $("dList").innerHTML=sel.length?sel.map(x=>`<li><div>${f(x.start)} · ${x.from}% → ${x.to}%<small>${fmtT(hoursOf(x))} · ${x.kwh.toFixed(1)} kWh · ${x.cost.toFixed(0)} ฿</small></div><button class="btn" type="button" data-del="${x.start}">ลบ</button></li>`).join(""):"<li><div><small>ยังไม่มีรายการในช่วงนี้</small></div></li>";
+}
+
+function downloadCsv(){
+  $("csvMsg").textContent=log.length?"":"ยังไม่มีข้อมูลให้ดาวน์โหลด";
+  if(!log.length)return;
+  const rows=log.map(x=>[toLocal(new Date(x.start)),toLocal(new Date(x.end)),hoursOf(x).toFixed(2),x.from,x.to,x.kwh.toFixed(2),x.cost.toFixed(2)].join(","));
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob(["\ufeffstart,end,hours,soc_from,soc_to,kwh,cost_thb\n"+rows.join("\n")],{type:"text/csv"}));
+  a.download="ev-charge-log.csv";a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+
+$("logForm").addEventListener("submit",addEntry);
+$("csv").addEventListener("click",downloadCsv);
+document.querySelectorAll("[data-days]").forEach(b=>b.addEventListener("click",()=>{
+  range=+b.dataset.days;
+  document.querySelectorAll("[data-days]").forEach(o=>o.setAttribute("aria-pressed",o===b));
+  dashboard();
+}));
+// ลบต้องกดสองครั้ง กันกดพลาด
+$("dList").addEventListener("click",async e=>{
+  const b=e.target.closest("[data-del]");if(!b)return;
+  if(!b.dataset.sure){b.dataset.sure=1;b.textContent="ยืนยันลบ";return}
+  const entry=log.find(x=>x.start===+b.dataset.del);if(!entry)return;
+  b.disabled=true;
+  if(await storeDelete(entry))dashboard();
+  else{b.disabled=false;b.textContent="ลบไม่ได้"}
+});
+
+// เติมฟอร์มจากค่าด้านบนให้ จนกว่าผู้ใช้จะแก้ฟอร์มเอง
+let formTouched=false;
+function prefill(){
+  if(formTouched)return;
+  const soc=+$("soc").value,tgt=Math.max(+$("tgt").value,soc);
+  const r=calc({soc,tgt,cap:+$("cap").value,volt:+$("volt").value,amax:+$("amax").value,eff:+$("eff").value,rate:+$("rate").value});
+  const hours=Number.isFinite(r.tFull)?r.tFull:0,now=Date.now();
+  $("lStart").value=toLocal(new Date(now-hours*3600e3));
+  $("lEnd").value=toLocal(new Date(now));
+  $("lFrom").value=soc;$("lTo").value=tgt;
+}
+$("logForm").addEventListener("input",()=>{formTouched=true;say("")});
+["soc","tgt","amax","cap","volt","eff"].forEach(i=>$(i).addEventListener("input",prefill));
+
+// สลับหน้าด้วย # ใน URL ปุ่มย้อนกลับของเบราว์เซอร์จึงใช้ได้
+function showPage(){
+  const page=location.hash==="#dashboard"?"dashboard":"charge";
+  document.querySelectorAll("[data-page]").forEach(e=>e.hidden=e.dataset.page!==page);
+  document.querySelectorAll("[data-nav]").forEach(a=>a.dataset.nav===page?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
+  scrollTo(0,0);
+}
+addEventListener("hashchange",showPage);
+
+showPage();
 render();
+prefill();
+showAuth();
+dashboard();
+if(sb){
+  $("loginForm").addEventListener("submit",login);
+  $("logout").addEventListener("click",()=>{authSay("");sb.auth.signOut()});
+  $("migrate").addEventListener("click",migrate);
+  sb.auth.onAuthStateChange((_event,session)=>{
+    const next=session?session.user:null;
+    if((next&&next.id)===(user&&user.id))return;
+    user=next;
+    setTimeout(refresh,0); // ห้ามเรียก supabase ตรงๆ ใน callback นี้
+  });
+}
 </script>
 </body>
 </html>
