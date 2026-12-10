@@ -94,7 +94,7 @@ input[type=datetime-local]{width:100%;min-width:0;height:46px;padding:0 10px;bor
 .span2{grid-column:1/-1}
 .btn{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--card-b);background:var(--bg);color:var(--text);font:inherit;font-size:.88rem;font-weight:500;cursor:pointer}
 .btn-main{width:100%;margin-top:14px;border:0;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#04281f;font-weight:600}
-input[type=email]{flex:1;min-width:0;height:46px;padding:0 12px;border-radius:12px;border:1px solid var(--card-b);background:var(--bg);color:var(--text);font:inherit;font-size:1rem}
+input[type=email],input[type=password]{width:100%;min-width:0;margin-bottom:8px;height:46px;padding:0 12px;border-radius:12px;border:1px solid var(--card-b);background:var(--bg);color:var(--text);font:inherit;font-size:1rem}
 .auth{margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid var(--card-b);font-size:.84rem}
 .row{display:flex;gap:8px;align-items:center}
 .row span{flex:1;min-width:0;overflow-wrap:anywhere}
@@ -177,10 +177,9 @@ input[type=email]{flex:1;min-width:0;height:46px;padding:0 12px;border-radius:12
     <p class="eyebrow">บันทึกการชาร์จ</p>
     <div class="auth" id="auth" hidden>
       <form id="loginForm" novalidate>
-        <div class="row">
-          <input type="email" id="email" placeholder="อีเมลของคุณ" aria-label="อีเมล" autocomplete="email">
-          <button class="btn" type="submit">ส่งลิงก์ล็อกอิน</button>
-        </div>
+        <input type="email" id="email" name="email" placeholder="อีเมลของคุณ" aria-label="อีเมล" autocomplete="username">
+        <input type="password" id="password" name="password" placeholder="รหัสผ่าน" aria-label="รหัสผ่าน" autocomplete="current-password">
+        <button class="btn" type="submit" style="width:100%">เข้าสู่ระบบ</button>
         <p class="note" style="margin-top:8px">ล็อกอินเพื่อเก็บข้อมูลบน cloud และดูได้ทุกเครื่อง</p>
       </form>
       <div class="row" id="userRow" hidden>
@@ -377,11 +376,13 @@ function showAuth(){
 
 async function login(e){
   e.preventDefault();
-  const email=$("email").value.trim();
+  const email=$("email").value.trim(),password=$("password").value;
   if(!/^\S+@\S+\.\S+$/.test(email))return authSay("กรุณาใส่อีเมลให้ถูกต้อง",true);
-  authSay("กำลังส่ง...");
-  const{error}=await sb.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+location.pathname}});
-  authSay(error?"ส่งไม่ได้: "+error.message:"ส่งแล้ว เปิดอีเมลแล้วกดลิงก์บนเครื่องนี้",!!error);
+  if(!password)return authSay("กรุณาใส่รหัสผ่าน",true);
+  authSay("กำลังเข้าสู่ระบบ...");
+  const{error}=await sb.auth.signInWithPassword({email,password});
+  if(error)return authSay(error.message==="Invalid login credentials"?"อีเมลหรือรหัสผ่านไม่ถูกต้อง":"เข้าสู่ระบบไม่ได้: "+error.message,true);
+  $("password").value="";authSay("");
 }
 
 async function migrate(){
